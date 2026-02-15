@@ -1,0 +1,124 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Fredoka One', cursive;
+    background: linear-gradient(180deg, #A1C4FD 0%, #C2E9FB 100%);
+    touch-action: none; /* Prevent zooming/scrolling on touch devices */
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#game-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+#score-container {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 10px 20px;
+    border-radius: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    z-index: 10;
+    font-size: 3rem;
+    color: #FF6B6B;
+}
+
+#start-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+}
+
+h1 {
+    font-size: 4rem;
+    color: #FF9F43;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 0px #fff;
+    text-align: center;
+}
+
+button {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 50px;
+    background: #FF6B6B;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+    transition: transform 0.1s, background 0.2s;
+}
+
+button:active {
+    transform: scale(0.95);
+    background: #EE5253;
+}
+
+.balloon {
+    position: absolute;
+    bottom: -150px; /* Start below screen */
+    width: 100px;
+    height: 120px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    /* transition: transform 0.1s; Remove this to make movement smooth via JS or CSS animation */
+}
+
+/* Balloon Knot */
+.balloon::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background: inherit;
+    position: absolute;
+    bottom: -8px;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* Shine effect on balloon */
+.balloon::before {
+    content: '';
+    position: absolute;
+    top: 15%;
+    left: 20%;
+    width: 20%;
+    height: 15%;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    transform: rotate(45deg);
+}
+
+.pop-anim {
+    animation: pop 0.2s ease-out forwards;
+}
+
+@keyframes pop {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.8; }
+    100% { transform: scale(2); opacity: 0; }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    h1 { font-size: 3rem; }
+    #score-container { font-size: 2rem; }
+}
